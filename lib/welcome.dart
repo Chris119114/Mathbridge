@@ -1,8 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'main.dart';
+import 'signup.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
+
+  Future<void> start(BuildContext context) async {
+    final prefs = await SharedPreferences.getInstance();
+    final signedUp = prefs.getBool('signed_up') ?? false;
+    if (!context.mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) =>
+            signedUp ? const HomeScreen() : const SignupScreen(),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,11 +52,7 @@ class WelcomeScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 48, vertical: 16),
                   ),
-                  onPressed: () => Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) => const HomeScreen()),
-                  ),
+                  onPressed: () => start(context),
                   child: const Text('Get Started',
                       style: TextStyle(fontSize: 18)),
                 ),
