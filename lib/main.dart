@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'lesson.dart';
+import 'welcome.dart';
 
 void main() => runApp(const MathBridge());
 
@@ -54,7 +55,7 @@ class MathBridge extends StatelessWidget {
       title: 'MathBridge',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.indigo),
-      home: const HomeScreen(),
+      home: const WelcomeScreen(),
     );
   }
 }
