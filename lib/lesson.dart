@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:url_launcher/url_launcher.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
 const supabaseHost = 'dqpwwzwddmqdgqoezmxa.supabase.co';
@@ -37,7 +38,6 @@ class _LessonScreenState extends State<LessonScreen> {
       'select': '*',
       'level': 'eq.${widget.level}',
       'topic': 'eq.${widget.topic}',
-      'type': 'eq.video',
       'order': 'created_at.asc',
     });
     final response = await http.get(uri, headers: {
@@ -47,6 +47,24 @@ class _LessonScreenState extends State<LessonScreen> {
       throw Exception('Error ${response.statusCode}');
     }
     return jsonDecode(utf8.decode(response.bodyBytes)) as List<dynamic>;
+  }
+
+  Future<void> open(String type, String title, String url) async {
+    if (type == 'video' && videoId(url) != null) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => VideoScreen(title: title, url: url),
+        ),
+      );
+      return;
+    }
+    final ok = await launchUrl(Uri.parse(url),
+        mode: LaunchMode.externalApplication);
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not open this lesson')));
+    }
   }
 
   @override
@@ -81,16 +99,16 @@ class _LessonScreenState extends State<LessonScreen> {
               for (final item in list)
                 Card(
                   child: ListTile(
-                    leading: const Icon(Icons.play_circle),
+                    leading: Icon(item['type'] == 'audio'
+                        ? Icons.headphones
+                        : item['type'] == 'file'
+                            ? Icons.description
+                            : Icons.play_circle),
                     title: Text(item['title'] as String),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => VideoScreen(
-                          title: item['title'] as String,
-                          url: item['url'] as String,
-                        ),
-                      ),
+                    onTap: () => open(
+                      item['type'] as String,
+                      item['title'] as String,
+                      item['url'] as String,
                     ),
                   ),
                 ),
@@ -146,3 +164,4 @@ class _VideoScreenState extends State<VideoScreen> {
     );
   }
 }
+// END
