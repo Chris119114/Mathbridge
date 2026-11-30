@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   youtube_player_iframe: ^6.0.2
+  http: ^1.2.0
 
 flutter:
   uses-material-design: true
