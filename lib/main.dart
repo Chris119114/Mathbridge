@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'lesson.dart';
 
 void main() => runApp(const MathBridge());
 
@@ -109,8 +110,12 @@ class TopicsScreen extends StatelessWidget {
             leading: CircleAvatar(child: Text('${i + 1}')),
             title: Text(list[i]),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('${list[i]} lessons coming soon')),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) =>
+                    LessonScreen(level: level, topic: list[i]),
+              ),
             ),
           ),
         ),
