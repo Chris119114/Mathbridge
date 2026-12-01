@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'admin.dart';
 import 'main.dart';
 import 'signup.dart';
 
@@ -56,11 +57,6 @@ class WelcomeScreen extends StatelessWidget {
                   child: const Text('Get Started',
                       style: TextStyle(fontSize: 18)),
                 ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
+                const SizedBox(height: 24),
+                TextButton(
+                  onP
