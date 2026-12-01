@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import 'admin.dart';
 import 'main.dart';
 import 'signup.dart';
@@ -10,53 +9,40 @@ class WelcomeScreen extends StatelessWidget {
 
   Future<void> start(BuildContext context) async {
     final prefs = await SharedPreferences.getInstance();
-    final signedUp = prefs.getBool('signed_up') ?? false;
+    final done = prefs.getBool('signed_up') ?? false;
     if (!context.mounted) return;
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (_) =>
-            signedUp ? const HomeScreen() : const SignupScreen(),
-      ),
-    );
+    Navigator.pushReplacement(context, MaterialPageRoute(
+        builder: (_) => done ? const HomeScreen() : const SignupScreen()));
   }
+
+  Widget words(String text, double size) => Padding(
+      padding: const EdgeInsets.all(8),
+      child: Text(text,
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: size, color: Colors.white)));
 
   @override
   Widget build(BuildContext context) {
+    final items = <Widget>[
+      words('π', 120),
+      words('Welcome to MathBridge', 30),
+      words('Maths lessons for JHS, SHS and university learners.', 18),
+      const SizedBox(height: 40),
+      ElevatedButton(
+          style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFFFC107),
+              foregroundColor: Colors.black),
+          onPressed: () => start(context),
+          child: const Text('Get Started')),
+      TextButton(
+          onPressed: () => Navigator.push(context,
+              MaterialPageRoute(builder: (_) => const AdminScreen())),
+          child: words('Admin', 14)),
+    ];
     return Scaffold(
-      backgroundColor: const Color(0xFF303F9F),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(32),
-            child: Column(
-              children: [
-                const Text('π',
-                    style: TextStyle(fontSize: 120, color: Colors.white)),
-                const Text('Welcome to MathBridge',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        fontSize: 30,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white)),
-                const SizedBox(height: 16),
-                const Text(
-                    'Maths videos and lessons for JHS, SHS '
-                    'and university learners.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 18, color: Colors.white70)),
-                const SizedBox(height: 48),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFFC107),
-                    foregroundColor: Colors.black,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 48, vertical: 16),
-                  ),
-                  onPressed: () => start(context),
-                  child: const Text('Get Started',
-                      style: TextStyle(fontSize: 18)),
-                ),
-                const SizedBox(height: 24),
-                TextButton(
-                  onP
+        backgroundColor: const Color(0xFF303F9F),
+        body: Center(
+            child: SingleChildScrollView(child: Column(children: items))));
+  }
+}
+// END
